@@ -1,8 +1,8 @@
 title: ""
 description: ""
 url: https://faenuccio-teaching.github.io
-baseurl: "/Beijing_Jun26"
-repository: faenuccio-teaching/Beijing_Jun26
+baseurl: "/Murex_Feb26"
+repository: faenuccio-teaching/Murex_Feb26
 layout: default
 nav_enabled: false
 
@@ -22,5 +22,5 @@ nav:
     has_toc: true
 
   - title: GitHub
-    url: https://github.com/faenuccio-teaching/Beijing_Jun26
+    url: https://github.com/faenuccio-teaching/Murex_Feb26
 
