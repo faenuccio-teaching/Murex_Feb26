@@ -17,6 +17,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read # to download the documentation artifact
   pages: write
   id-token: write
 
@@ -39,17 +40,21 @@ jobs:
       - run: bundle install
       - run: bundle exec jekyll build
 
-      # ---- Copy Lean docs (prebuilt) ----
-      - name: Copy Lean docs into site
+      # ---- Copy Lean docs (built by `.github/workflows/docgen-action.yml`) ----
+      - name: Download and copy Lean docs into site
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # Before the documentation workflow has been run once, the folder does not exist yet.
-          if [[ -d docbuild/.lake/build/doc ]]; then
+          run_id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow docgen-action.yml --branch master \
+                     --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ -n "$run_id" ]] && gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n lean-docs -D lean-docs; then
+            echo "Using the documentation built by run $run_id."
             mkdir -p _site/docs
-            cp -r docbuild/.lake/build/doc/* _site/docs/
+            cp -r lean-docs/* _site/docs/
           else
-            echo "::warning::docbuild/.lake/build/doc does not exist yet: run the workflow 'Build project and documentation' first."
+            echo "::warning::No documentation artifact is available (none built yet, or it has expired): run the workflow 'Build project and documentation'."
           fi
-          
+
       # ---- Deploy both together ----
       - uses: actions/upload-pages-artifact@v3
         with:
