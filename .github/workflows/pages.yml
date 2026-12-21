@@ -3,8 +3,9 @@ name: Deploy website + docs
 on:
   push:
     branches: ["master"]
-  # A push made by the documentation workflow does not start this one,
-  # so the site is also redeployed whenever that workflow finishes successfully.
+  # The documentation is built by a separate workflow, started by hand, which commits nothing;
+  # the site is therefore also redeployed whenever that workflow finishes successfully,
+  # so that the new documentation is published.
   workflow_run:
     workflows: ["Build project and documentation"]
     types: [completed]
