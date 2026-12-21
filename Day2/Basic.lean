@@ -1,1 +1,1 @@
-def hello := "world"
+def two := 2
