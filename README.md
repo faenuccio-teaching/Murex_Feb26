@@ -1,13 +1,8 @@
-# Murex_Feb26
+# Introductory Course on Lean and AI for Mathematical Research
+## Murex, Paris (France), February-March 2027.
+### Filippo A. E. Nuccio (Université Jean Monnet Saint-Étienne)
+----
 
-## GitHub configuration
+[![Page Web: Website](https://img.shields.io/badge/Website-blue?logo=github&logoColor=orange)](https://faenuccio-teaching.github.io/Murex_Feb26/)
 
-To set up your new GitHub repository, follow these steps:
-
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
-
-After following the steps above, you can remove this section from the README file.
+[![Page Web: Documentation](https://img.shields.io/badge/Documentation-green.svg?logo=readthedocs&logoColor=white)](https://faenuccio-teaching.github.io/Murex_Feb26/docs/)
